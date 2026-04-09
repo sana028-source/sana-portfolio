@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Wbsite</title>
+<style>
+    body{
+        margin: 0;
+        background-color: #0f172a;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hero{
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+    }
+    
+
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .typing{
+        margin-top: 10px;
+        font-size: 24px;
+        color: #38dbf8;
+
+    }
+    .about{
+        min-height: 100vh;
+        padding: 50px;
+        align-items: center;
+    }
+    .fade{
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 0.6s ease;
+    }
+    .fade.show{
+opacity: 1;
+transform: translateY(0);
+    }
+
+    .skills{
+        margin-top: 30px;
+        margin: auto;
+        width: 60%;
+    }
+    .skill{
+        margin: 20px 0;
+        text-align: left;
+    }
+    .bar{
+        background: #333;
+        height: 10px;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    .bar span{
+        display: block;
+        height: 100%;
+        background: #38dbf8;
+        width: 0;
+        transition: 1s;
+    }
+
+    .skill.show span{
+width: inherit;
+    } 
+.projects{
+    min-height: 100vh;
+    padding: 50px;
+    text-align: center;
+}
+
+.project-container{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.card{
+    background: #1e293b;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+.card:hover{
+    transform: translateY(-10px) scale(1.05);
+    background: #334155;
+}
+.card h3{
+margin-bottom: 10px;
+}
+.card p{
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+.card a{
+    text-decoration: none;
+    color: #38dbf8;
+    font-weight: bold;
+}
+.contact{
+    min-height: 100vh;
+    padding: 50px;
+    text-align: center;
+}
+.contact-form{
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: auto;
+    gap: 15px;
+    margin-top: 30px;
+
+}
+.contact-form input,
+.contact-form textarea{
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+.contact-form textarea{
+    height: 100px;
+    resize: none;
+}
+.contact-form button{
+    padding: 10px;
+    border: none;
+    background: #38dbf8;
+    color: black;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.contact-form button:hover{
+background: #0ea5e9;
+}
+
+.contact-box {
+  margin-top: 25px;
+  padding: 15px;
+  background: #1e293b;
+  border-radius: 10px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.contact-box:hover {
+  transform: scale(1.05);
+  background: #334155;
+}
+
+.contact-box p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.contact-box a {
+  display: block;
+  margin-top: 5px;
+  color: #38dbf8;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+
+.contact-card {
+  margin-top: 30px;
+  padding: 20px;
+  width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+
+  text-align: center;
+  transition: 0.4s ease;
+  box-shadow: 0 0 10px rgba(56, 219, 248, 0.2);
+}
+
+.contact-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 20px rgba(56, 219, 248, 0.5);
+}
+
+.contact-card .icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.contact-card p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.contact-card a {
+  display: block;
+  margin-top: 8px;
+  color: #38dbf8;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.contact-card a:hover {
+  color: #0ea5e9;
+  text-shadow: 0 0 10px #38dbf8;
+}
+</style>
+</head>
+<body>
+
+       <!-- HERO SECTION -->
+<section class="hero">
+  <h1 class="fade">Hii I'm <span>Sana</span></h1>
+  <h2 class="typing"></h2>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about">
+  <h2 class="fade">About Me</h2>
+
+  <p class="fade">
+    I am a passionate web developer who loves building modern websites.
+  </p>
+
+  <div class="skills">
+
+    <div class="skill fade">
+      <p>HTML</p>
+      <div class="bar">
+        <span style="width: 90%"></span>
+      </div>
+    </div>
+
+    <div class="skill fade">
+      <p>CSS</p>
+      <div class="bar">
+        <span style="width: 80%"></span>
+      </div>
+    </div>
+
+    <div class="skill fade">
+      <p>JavaScript</p>
+      <div class="bar">
+        <span style="width: 75%"></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="projects">
+    <h2 class="fade">My Projects</h2>
+
+    <div class="project-container">
+        <div class="card">
+            <h3>Magic Boxes</h3>
+            <p>Animated grid Project using JavaScript</p>
+            <a href="#">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>Countdown App</h3>
+            <p>Animated Countdown using CSS $ JS</p>
+            <a href="#">View Project</a>
+        </div>
+
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p> My Persnol Animated Portfolio</p>
+            <a href="#">View Project</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contact">
+<h2 class="fade">Contact Me</h2>
+<form class="contact-form fade">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Enter Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+
+</form>
+<div class="contact-card">
+  <div class="icon">📧</div>
+  <p>Email Me</p>
+  <a href="mailto:sana@email.com">smartysana028@gmail.com</a>
+</div>
+</section>
+
+
+</body>
+<script>
+
+const text = ["Web Developer", "Frontend Designer", "JavaScript Lover"];
+
+let index = 0;
+let charIndex = 0;
+
+const typingEl = document.querySelector('.typing');
+
+function type() {
+    if (charIndex < text[index].length) {
+        typingEl.innerHTML += text[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, 100);
+    } else {
+        setTimeout(erase, 1500);
+    }
+}
+
+function erase() {
+    if (charIndex > 0) {
+        typingEl.innerHTML = text[index].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, 50);
+    } else {
+        index++;
+        if (index >= text.length) index = 0;
+        setTimeout(type, 500);
+    }
+}
+
+type();
+
+
+const elements = document.querySelectorAll('.fade')
+
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        const top = el.getBoundingClientRect().top
+
+        if (top < window.innerHeight - 100){
+            el.classList.add('show')
+        } 
+    })
+})
+
+</script>
+</html>
